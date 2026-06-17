@@ -1,0 +1,21 @@
+{
+  "name": "projeto-devops-n3",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+  "start": "node app.js",
+  "test": "jest --coverage",
+  "test:selenium": "node selenium-script.js"
+},
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^5.2.1"
+  },
+  "devDependencies": {
+    "jest": "^30.4.2",
+    "selenium-webdriver": "^4.45.0"
+  }
+}
