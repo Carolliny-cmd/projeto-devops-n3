@@ -1,0 +1,26 @@
+name: Continuous Deployment
+
+# O pipeline de deploy dispara quando alterações entram direto na develop
+on:
+  push:
+    branches: [ "develop" ]
+
+jobs:
+  deploy-na-aws:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Baixar o codigo
+      uses: actions/checkout@v4
+
+    - name: Executar Deploy no Servidor EC2 via SSH
+      uses: appleboy/ssh-action@v1.0.3
+      with:
+        host: ${{ secrets.AWS_EC2_IP }}
+        username: ubuntu
+        key: ${{ secrets.AWS_PRIVATE_KEY }}
+        script: |
+          cd /home/ubuntu/projeto-devops-n3
+          git pull origin develop
+          npm install --omit=dev
+          pm2 restart app || pm2 start app.js --name "app"

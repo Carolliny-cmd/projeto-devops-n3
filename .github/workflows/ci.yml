@@ -1,0 +1,25 @@
+name: Continuous Integration
+
+# O pipeline roda sempre que houver um Pull Request para a branch develop
+on:
+  pull_request:
+    branches: [ "develop" ]
+
+jobs:
+  testes-e-qualidade:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Baixar o codigo do repositorio
+      uses: actions/checkout@v4
+
+    - name: Configurar o Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: 20
+
+    - name: Instalar as Dependencias
+      run: npm install
+
+    - name: Executar Testes de Unidade e Cobertura
+      run: npm test
